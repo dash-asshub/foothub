@@ -1,0 +1,89 @@
+﻿<!DOCTYPE html>
+<html lang="fa">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>گالری عکس</title>
+    <link rel="stylesheet" href="syle.css">
+</head>
+<body>
+    <main>
+        <header>
+            <h1>گالری تصاویر</h1>
+        </header>
+
+        <section id="gallery"></section>
+    </main>
+
+    <script>
+        const imageNames = [
+            "ig (1).jpeg","ig (1).jpg","ig (1).webp",
+            "ig (2).jpeg","ig (2).jpg","ig (2).webp",
+            "ig (3).jpeg","ig (3).jpg","ig (3).webp",
+            "ig (4).jpeg","ig (4).jpg","ig (4).webp",
+            "ig (5).jpeg","ig (5).jpg","ig (5).webp",
+            "ig (6).jpeg","ig (6).jpg","ig (6).webp",
+            "ig (7).jpeg","ig (7).jpg","ig (7).webp",
+            "ig (8).jpeg","ig (8).jpg","ig (8).webp",
+            "ig (9).jpeg","ig (9).jpg","ig (9).webp",
+            "ig (10).jpeg","ig (10).jpg","ig (10).webp",
+            "ig (11).jpeg","ig (11).jpg",
+            "ig (12).jpeg","ig (12).jpg",
+            "ig (13).jpeg",
+            "ig (14).jpeg",
+            "ig (15).jpeg",
+            "ig (16).jpeg",
+            "ig (17).jpeg",
+            "ig (18).jpeg",
+            "ig (19).jpeg",
+            "ig (20).jpeg",
+            "ig (21).jpeg",
+            "ig (22).jpeg",
+            "ig (23).jpeg",
+            "ig (24).jpeg",
+            "ig (25).jpeg",
+            "ig (26).jpeg",
+            "ig (27).jpeg"
+        ];
+
+        const gallery = document.getElementById('gallery');
+
+        const uniqueNames = [...new Set(imageNames.map(name => name.replace(/\.(jpeg|jpg|webp)$/i, '')))].sort((a, b) => {
+            const numA = parseInt(a.match(/\d+/)?.[0] || '0', 10);
+            const numB = parseInt(b.match(/\d+/)?.[0] || '0', 10);
+            return numA - numB;
+        });
+
+        uniqueNames.forEach(base => {
+            const fileWithExtension = imageNames.find(name => name.startsWith(base) && name.toLowerCase().endsWith('.webp'))
+                || imageNames.find(name => name.startsWith(base) && name.toLowerCase().endsWith('.jpeg'))
+                || imageNames.find(name => name.startsWith(base) && name.toLowerCase().endsWith('.jpg'));
+
+            const imgPath = `media/${encodeURIComponent(fileWithExtension)}`;
+            const card = document.createElement('article');
+            card.className = 'card';
+
+            const image = document.createElement('img');
+            image.src = imgPath;
+            image.alt = '';
+            image.loading = 'lazy';
+            image.title = 'برای ورود یا خروج از حالت تمام صفحه کلیک کنید';
+
+            image.addEventListener('click', async () => {
+                try {
+                    if (!document.fullscreenElement) {
+                        await image.requestFullscreen({ navigationUI: 'hide' });
+                    } else {
+                        await document.exitFullscreen();
+                    }
+                } catch (error) {
+                    console.warn('Fullscreen toggle failed:', error);
+                }
+            });
+
+            card.appendChild(image);
+            gallery.appendChild(card);
+        });
+    </script>
+</body>
+</html>
